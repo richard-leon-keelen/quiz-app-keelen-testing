@@ -1,0 +1,267 @@
+Read Claude.md before starting anything
+
+
+#### General requirements
+
+Build an API that helps users learn and test their knowledge of AI software development concepts with rich text content instead of plain text
+
+Demonstrate RESTful API design and implementation
+
+Implement proper data modeling and persistence
+
+Support easy expansion with new quizzes or question sets
+
+Handle business logic for quiz scoring and progress tracking
+
+Implement asynchronous communication with external services
+
+Write clean, maintainable code with appropriate error handling
+
+#### Required API Endpoints
+
+Quiz Management
+
+Retrieve all available quizzes (id, title, description only)
+
+Get full quiz details, including all questions and options (but NOT correct answers)
+
+Create a new quiz
+
+Quiz Attempt & Submission
+
+Start a new quiz attempt for a user
+
+Submit answers and get results with scoring and feedback. Provide contextual performance feedback based on the user's score (e.g., 80%+ encouraging messages, 60-79% motivational feedback, <60% encouragement to improve)
+
+Trigger asynchronous email notification when a quiz is completed, sending the user a results summary
+
+User Progress
+
+Get all quiz attempts for a specific user
+
+Get detailed results of a particular attempt (Attempt ID, User ID, Quiz ID and title, Timestamp, Overall score, and question-by-question breakdown with correctness and explanations)
+
+Get aggregate statistics for a user (total attempts, average score)
+
+Persistence & Data Your API should handle and store:
+
+Quiz information (title, description, questions)
+
+Questions with multiple choice options, correct answers, and explanations
+
+User identifiers and contact information (email)
+
+Attempt records (which user took which quiz, when, and their score)
+
+Individual answer submissions for each attempt
+
+Notification tracking (status, timestamps)
+
+#### Asynchronous Communication Requirement
+
+When a user completes a quiz, the system must asynchronously communicate with an email notification service to send a results summary.
+
+Your implementation should:
+
+Demonstrate asynchronous communication patterns appropriate for your architectural approach
+
+Mock the email service (you don't actually need to send emails)
+
+Handle the scenario where the quiz submission should not fail if the email service is unavailable
+
+Track notification status appropriately
+
+Email notification should include:
+
+User's name and email
+
+Quiz title
+
+Score (correct answers / total questions)
+
+Percentage score
+
+Performance feedback message
+
+Timestamp of completion
+
+Consider and decide:
+
+Which asynchronous communication approach best fits your architecture (message queues, background jobs, webhooks, event-driven patterns, etc)
+
+How to ensure reliability and fault tolerance
+
+How to handle retries and failure scenarios
+
+How to track and monitor notification status
+
+#### Production-Ready Considerations
+
+Beyond the core requirements, you should apply production-ready practices based on your professional judgment. Consider which of the following areas are most critical for this application and implement accordingly:
+
+Architecture & Design Patterns
+
+Separation of concerns (layers, modules, services)
+
+Design patterns that improve maintainability
+
+Code organization strategies
+
+Dependency injection or inversion of control
+
+Data Modeling & Persistence
+
+Database schema optimization (indexes, relationships, normalization)
+
+Query performance considerations
+
+Data validation strategies
+
+Migration and seeding approaches
+
+Type Safety & Code Quality
+
+Strong typing vs dynamic typing trade-offs
+
+Interface definitions and contracts
+
+Error handling patterns
+
+Code documentation approaches
+
+Performance & Scalability
+
+Caching strategies
+
+Connection pooling
+
+Stateless vs stateful design
+
+Horizontal scaling considerations
+
+Security & Reliability
+
+Input sanitization and validation
+
+Authentication and authorization approaches
+
+Rate limiting or throttling
+
+Graceful error handling and circuit breakers
+
+Testing & Quality Assurance
+
+Test coverage strategy
+
+Mocking and stubbing approaches
+
+Integration vs unit testing decisions
+
+Test data management
+
+We're evaluating your ability to make informed trade-offs between:
+
+Simplicity vs feature completeness
+
+Development speed vs code quality
+
+Immediate functionality vs future maintainability
+
+Practical solutions vs over-engineering
+
+#### Claude Code-Specific Requirements
+
+Your submission must demonstrate use of these Claude Code features:
+
+CLAUDE.md: Create a project memory file with architecture decisions, coding conventions, and build commands
+
+Skills: Create skills for reusable workflows or reference content
+
+Hooks: Configure hooks to automate validations or inject context (e.g., pre-commit checks, session start)
+
+MCP Integration: Connect MCP servers to extend agent capabilities (e.g., database, GitHub, Jira)
+
+Subagents: Demonstrate use of subagents for parallel or isolated tasks
+
+#### Example Scenario
+
+API Usage Example:
+
+A user sends a request to retrieve all available quiz categories from the API
+
+The API returns three quiz categories. The user selects "Agent Fundamentals"
+
+The user sends a request to start a new quiz attempt for the "Agent Fundamentals" quiz
+
+The API responds with the attempt details and all 5 questions with their options (but not the correct answers)
+
+The user reviews the questions and prepares answers for all 5 questions
+
+The user submits the answers to the API
+
+The API processes the answers, calculates a score of 4/5 (80%), and returns:
+
+Overall score and percentage
+
+Performance feedback: "Good job! You're getting there!"
+
+For each question: correct/incorrect status and explanation
+
+The API asynchronously triggers a notification to send the user an email with the results
+
+The email notification service (mocked) processes the request and simulates sending the email
+
+The user sends a request to view quiz attempt history
+
+The user decides to retake the quiz and sends another request to start a new attempt for the same quiz
+
+The API creates a new attempt record while preserving the previous attempt history
+
+#### Technical Requirements
+
+Backend API
+
+Database integration (your choice)
+
+Asynchronous communication mechanism (your choice of approach)
+
+Data persistence across requests
+
+Input validation and error handling
+
+Mock email service implementation
+
+Interactive API Documentation (Swagger/OpenAPI or equivalent) with endpoint descriptions, request/response schemas, and example payloads
+
+Technology Stack Selection: You are expected to select your technology stack based on your architectural and technical decisions. Be prepared to justify your choices regarding:
+
+Programming language and framework
+
+Database type and configuration
+
+Asynchronous communication approach
+
+Testing frameworks and tools
+
+Any additional libraries or services
+
+
+### Acceptance Criteria
+
+All required API endpoints are implemented and functional
+
+Interactive API documentation is accessible, and all endpoints are testable
+
+Quiz submission triggers asynchronous email notifications
+
+Mock email service demonstrates async communication patterns
+
+User attempt history is persisted and retrievable via API
+
+Proper error handling and validation across all endpoints
+
+Code demonstrates production-ready practices and sound architectural decisions
+
+Seed data: At least 2 pre-loaded quiz categories with 5+ questions each
+
+Basic unit tests cover core business logic (scoring, feedback calculation, async messaging)
